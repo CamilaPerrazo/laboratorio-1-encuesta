@@ -1,0 +1,109 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f8;
+  color: #333;
+}
+
+header {
+  background-color: #315b78;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+main {
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.panel {
+  background-color: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.panel h2 {
+  color: #315b78;
+  margin-top: 0;
+  border-bottom: 2px solid #e5ebef;
+  padding-bottom: 10px;
+}
+
+form div {
+  margin-bottom: 16px;
+}
+
+label {
+  display: inline-block;
+  margin-bottom: 7px;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #bbb;
+  border-radius: 5px;
+  font-family: Arial, sans-serif;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  margin-right: 8px;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.question-card {
+  border: 1px solid #d5dfe6;
+  border-radius: 6px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.question-card legend {
+  font-weight: bold;
+  color: #315b78;
+  padding: 0 5px;
+}
+
+.question-card p {
+  color: #777;
+  font-size: 14px;
+}
+
+button {
+  background-color: #315b78;
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #24445b;
+}
+
+footer {
+  background-color: #e5ebef;
+  text-align: center;
+  padding: 18px;
+  color: #555;
+}
