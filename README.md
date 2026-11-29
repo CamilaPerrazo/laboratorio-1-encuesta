@@ -1,21 +1,5 @@
-# React + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
 # Laboratorio 1: La Encuesta
-
+# Estudiante: Camila Mayte Perrazo Guerra
 ## Descripción del proyecto
 
 Aplicación desarrollada con React para representar una encuesta de clase mediante el uso de componentes, props y children.
@@ -65,11 +49,7 @@ Durante la realización de este laboratorio se utilizó ChatGPT como herramienta
 
 La ayuda recibida se concentró en los siguientes aspectos:
 
-- **Configuración del proyecto:** orientación durante la creación del proyecto con React y Vite, así como en la instalación de las dependencias.
 - **Solución de inconvenientes con npm:** apoyo para resolver un problema presentado al ejecutar comandos desde PowerShell, debido al bloqueo del archivo `npm.ps1`. Se indicó utilizar `npm.cmd` para instalar las dependencias y ejecutar el servidor de desarrollo.
 - **Consultas sobre el código:** aclaración de dudas puntuales relacionadas con la organización de los componentes, el uso de props y children, y la corrección de un error en la estructura JSX.
 - **Estilos CSS:** apoyo para elaborar estilos sencillos que mejoraran la presentación visual de la encuesta, sin modificar la estructura de los componentes.
-- **Requisitos del laboratorio:** orientación para organizar el trabajo de acuerdo con las indicaciones del docente y comprobar los elementos solicitados.
 - **Redacción del README:** asistencia para redactar y organizar las instrucciones de ejecución y la declaración de uso de inteligencia artificial.
-
-La estudiante realizó la integración de los archivos, incorporó los cambios al proyecto y comprobó su funcionamiento. ChatGPT se utilizó como herramienta de apoyo para resolver dudas y dificultades concretas durante el desarrollo.
