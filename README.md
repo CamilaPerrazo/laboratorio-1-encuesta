@@ -43,9 +43,22 @@ Para ejecutar el proyecto es necesario tener instalado Node.js y npm.
 
 **Nota para Windows:** si PowerShell bloquea la ejecución de `npm.ps1`, se puede utilizar `npm.cmd install` y `npm.cmd run dev` en su lugar.
 
+## Laboratorio 2: La Encuesta con eventos y estado
+
+En esta segunda etapa se incorporó interactividad a la encuesta manteniendo la estructura de componentes y datos del Laboratorio 1:
+
+- **Eventos utilizados:** se implementaron manejadores con `onChange` en `ChoiceOption` y `TextAnswer`, y con `onClick` en el botón `Borrar mis respuestas` (`type="button"`), pasando las funciones como referencias sin ejecutarlas durante el renderizado.
+- **Estado centralizado en `App`:** `App.jsx` administra el estado único `answers` mediante `useState({})` y realiza actualizaciones inmutables con `setAnswers((prev) => ({ ...prev, [questionId]: value }))`. El progreso se calcula en cada renderizado a partir de `answers`, sin usar otro `useState`.
+- **Comunicación mediante props y `onAnswer`:** los datos descienden desde `App` hacia `Header` (`answered`, `total`), `ChoiceOption` (`checked`, `onAnswer`) y `TextAnswer` (`value`, `onAnswer`). Los eventos ascienden mediante `onAnswer(questionId, value)` y el botón de borrado restablece `answers` a `{}`.
+- **Uso de `useId`:** `Panel.jsx` utiliza `useId()` para generar identificadores únicos y accesibles que vinculan cada `<section className="panel">` con su `<h2>` mediante `aria-labelledby`, recibiendo únicamente `title` y `children`.
+- **Ejecución del proyecto:** iniciar el servidor de desarrollo con `npm run dev` (o `npm.cmd run dev` en Windows PowerShell).
+- **Verificación (`lint` y `build`):** ejecutar `npm run lint` y `npm run build` (o `npm.cmd run lint` y `npm.cmd run build` en Windows PowerShell).
+
 ## Declaración de uso de inteligencia artificial
 
-Durante la realización de este laboratorio se utilizó ChatGPT como herramienta de consulta y apoyo en algunas actividades específicas.
+Se utilizaron herramientas de inteligencia artificial como apoyo en la implementación de eventos y estados, la revisión del código y la orientación para realizar las pruebas de funcionamiento con React DevTools.
+
+Durante la realización del Laboratorio 1 se utilizó ChatGPT como herramienta de consulta y apoyo en algunas actividades específicas.
 
 La ayuda recibida se concentró en los siguientes aspectos:
 

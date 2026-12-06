@@ -1,3 +1,4 @@
+import { useState } from "react";
 import questions from "./data/questions.js";
 import Header from "./components/Header.jsx";
 import RegisterForm from "./components/RegisterForm.jsx";
@@ -8,45 +9,104 @@ import TextAnswer from "./components/TextAnswer.jsx";
 import AdminQuestionForm from "./components/AdminQuestionForm.jsx";
 import Footer from "./components/Footer.jsx";
 
-const App = () => (
-  <>
-    <main>
-      <Header />
-      <Panel id="register" title="Registro">
-        <RegisterForm />
-      </Panel>
-      <Panel id="survey" title="Preguntas">
-        <QuestionCard
-          question={questions[0]}
-          number={1}
-          total={questions.length}
-        >
-          <ChoiceOption questionId={questions[0].id} option={questions[0].options[0]} />
-          <ChoiceOption questionId={questions[0].id} option={questions[0].options[1]} />
-          <ChoiceOption questionId={questions[0].id} option={questions[0].options[2]} />
-        </QuestionCard>
-        <QuestionCard
-          question={questions[1]}
-          number={2}
-          total={questions.length}
-        >
-          <ChoiceOption questionId={questions[1].id} option={questions[1].options[0]} />
-          <ChoiceOption questionId={questions[1].id} option={questions[1].options[1]} />
-          <ChoiceOption questionId={questions[1].id} option={questions[1].options[2]} />
-        </QuestionCard>
-        <QuestionCard
-          question={questions[2]}
-          number={3}
-          total={questions.length}
-        >
-          <TextAnswer questionId={questions[2].id} />
-        </QuestionCard>
-      </Panel>
-      <Panel id="admin" title="Administración">
-        <AdminQuestionForm />
-      </Panel>
-    </main>
-    <Footer />
-  </>
-);
+const App = () => {
+  const [answers, setAnswers] = useState({});
+
+  const handleAnswer = (questionId, value) => {
+    setAnswers((prev) => ({ ...prev, [questionId]: value }));
+  };
+
+  const handleClear = () => {
+    setAnswers({});
+  };
+
+  const answered =
+  (answers[questions[0].id] ? 1 : 0) +
+  (answers[questions[1].id] ? 1 : 0) +
+  (answers[questions[2].id] ? 1 : 0);
+
+  return (
+    <>
+      <main>
+        <Header answered={answered} total={questions.length} />
+        <Panel title="Registro">
+          <RegisterForm />
+        </Panel>
+        <Panel title="Preguntas">
+          <QuestionCard
+            question={questions[0]}
+            number={1}
+            total={questions.length}
+          >
+            <ChoiceOption
+              questionId={questions[0].id}
+              option={questions[0].options[0]}
+              checked={answers[questions[0].id] === questions[0].options[0].value}
+              onAnswer={handleAnswer}
+            />
+            <ChoiceOption
+              questionId={questions[0].id}
+              option={questions[0].options[1]}
+              checked={answers[questions[0].id] === questions[0].options[1].value}
+              onAnswer={handleAnswer}
+            />
+            <ChoiceOption
+              questionId={questions[0].id}
+              option={questions[0].options[2]}
+              checked={answers[questions[0].id] === questions[0].options[2].value}
+              onAnswer={handleAnswer}
+            />
+          </QuestionCard>
+          <QuestionCard
+            question={questions[1]}
+            number={2}
+            total={questions.length}
+          >
+            <ChoiceOption
+              questionId={questions[1].id}
+              option={questions[1].options[0]}
+              checked={answers[questions[1].id] === questions[1].options[0].value}
+              onAnswer={handleAnswer}
+            />
+            <ChoiceOption
+              questionId={questions[1].id}
+              option={questions[1].options[1]}
+              checked={answers[questions[1].id] === questions[1].options[1].value}
+              onAnswer={handleAnswer}
+            />
+            <ChoiceOption
+              questionId={questions[1].id}
+              option={questions[1].options[2]}
+              checked={answers[questions[1].id] === questions[1].options[2].value}
+              onAnswer={handleAnswer}
+            />
+          </QuestionCard>
+          <QuestionCard
+            question={questions[2]}
+            number={3}
+            total={questions.length}
+          >
+            <TextAnswer
+              questionId={questions[2].id}
+              value={answers[questions[2].id] ?? ""}
+              onAnswer={handleAnswer}
+            />
+          </QuestionCard>
+          <button
+            type="button"
+            onClick={handleClear}
+            disabled={answered === 0}
+          >
+            Borrar mis respuestas
+          </button>
+        </Panel>
+        <Panel title="Administración">
+          <AdminQuestionForm />
+        </Panel>
+      </main>
+      <Footer />
+    </>
+  );
+};
+
 export default App;
